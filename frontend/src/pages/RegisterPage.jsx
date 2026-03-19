@@ -26,28 +26,49 @@ export default function RegisterPage() {
 
   return (
     <div className="page auth-page">
-      <h2>Register</h2>
-      <form onSubmit={handleSubmit} className="auth-form">
-        <input
-          value={username}
-          onChange={e => setUsername(e.target.value)}
-          placeholder="Username"
-        />
-        <input
-          value={email}
-          onChange={e => setEmail(e.target.value)}
-          placeholder="Email"
-        />
-        <input
-          type="password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          placeholder="Password"
-        />
-        {error && <div className="error">{error}</div>}
-        <button type="submit">Register</button>
-      </form>
-      <p>
+      <div className="auth-container">
+        <h1 className="auth-title">Join Wild Routes</h1>
+        <p className="auth-subtitle">Start your adventure today</p>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="form-group">
+            <label htmlFor="username">Username</label>
+            <input
+              id="username"
+              value={username}
+              onChange={e => setUsername(e.target.value)}
+              placeholder="Choose a username"
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              placeholder="Enter your email"
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              placeholder="Create a password"
+            />
+          </div>
+          {error && <div className="error">{error}</div>}
+          <button type="submit" className="auth-btn">Register</button>
+        </form>
+        <p className="auth-link">
+          Already have an account? <Link to="/login">Login here</Link>
+        </p>
+      </div>
+    </div>
+  );
+}
         Already have an account? <Link to="/login">Login</Link>
       </p>
     </div>

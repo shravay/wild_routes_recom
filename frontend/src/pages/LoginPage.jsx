@@ -25,25 +25,36 @@ export default function LoginPage() {
 
   return (
     <div className="page auth-page">
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit} className="auth-form">
-        <input
-          value={username}
-          onChange={e => setUsername(e.target.value)}
-          placeholder="Username"
-        />
-        <input
-          type="password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          placeholder="Password"
-        />
-        {error && <div className="error">{error}</div>}
-        <button type="submit">Login</button>
-      </form>
-      <p>
-        No account? <Link to="/register">Register</Link>
-      </p>
+      <div className="auth-container">
+        <h1 className="auth-title">Welcome Back</h1>
+        <p className="auth-subtitle">Sign in to explore wild routes</p>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="form-group">
+            <label htmlFor="username">Username</label>
+            <input
+              id="username"
+              value={username}
+              onChange={e => setUsername(e.target.value)}
+              placeholder="Enter your username"
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              placeholder="Enter your password"
+            />
+          </div>
+          {error && <div className="error">{error}</div>}
+          <button type="submit" className="auth-btn">Login</button>
+        </form>
+        <p className="auth-link">
+          No account? <Link to="/register">Register here</Link>
+        </p>
+      </div>
     </div>
   );
 }
